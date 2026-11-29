@@ -336,6 +336,34 @@ public final class Utils
 	}
 
 	/**
+	 * Returns the enum instance of a class given class and ordinal, or null if not a valid ordinal.
+	 * If value is null, this returns null.
+	 * @param <T> the Enum object type.
+	 * @param ordinal the ordinal to search for.
+	 * @param enumClass the Enum class to inspect.
+	 * @return the enum value or null if the ordinal does not exist.
+	 */
+	@SuppressWarnings("unchecked")
+	public static <T extends Enum<T>> T getEnumByOrdinal(Number ordinal, Class<T> enumClass)
+	{
+		if (ordinal == null)
+			return null;
+		
+		try {
+			T[] values = (T[])invokeBlind(enumClass.getMethod("values"), null); // static method
+			int ord = ordinal.intValue();
+			if (ord < 0 || ord >= values.length)
+				return null;
+			else
+				return values[ord];
+		} catch (NoSuchMethodException e) {
+			throw new RuntimeException("INTERNAL ERROR: Enum without values()");
+		} catch (IllegalArgumentException e) {
+			return null;
+		}
+	}
+
+	/**
 	 * Attempts to parse a boolean from a string.
 	 * If the string is null, this returns false.
 	 * If the string does not equal "true" (case ignored), this returns false.

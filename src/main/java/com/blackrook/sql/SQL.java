@@ -1169,7 +1169,7 @@ public final class SQL
 		 * @param targetType the target type.
 		 * @return the resultant type.
 		 */
-		@SuppressWarnings("unchecked")
+		@SuppressWarnings({ "unchecked", "rawtypes" })
 		protected final <T> T convertNumber(String memberName, Number n, Class<T> targetType)
 		{
 			if (targetType == Boolean.TYPE)
@@ -1208,6 +1208,8 @@ public final class SQL
 				return targetType.cast((char)(n.shortValue()));
 			else if (targetType == String.class)
 				return targetType.cast(String.valueOf(n));
+			else if (targetType.isEnum())
+				return targetType.cast(Utils.getEnumByOrdinal(n, (Class<Enum>)targetType));
 			else if (Utils.isArray(targetType))
 			{
 				Class<?> atype = Utils.getArrayType(targetType);

@@ -3,6 +3,12 @@ SQL (C) Black Rook Software
 by Matt Tropiano et al. (see AUTHORS.txt)
 
 
+Changed in 1.3.1
+----------------
+
+- `Fixed` Enum conversion from a Numeric value (evaluates as ordinal).
+
+
 Changed in 1.3.0
 ----------------
 
